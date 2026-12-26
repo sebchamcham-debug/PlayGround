@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Toy Factory: Sector Zero</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#06090a;color:#edf4ef;font-family:Arial,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 8px #000}#title{position:absolute;top:22px;left:26px;font-weight:900;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:#a7b7ad}#title b{color:#e43e49}
+#objective{position:absolute;top:62px;left:26px;max-width:min(420px,65vw);font-size:13px;color:#bac7bf}#objective span{display:block;color:#e9f0ec;font-size:18px;font-weight:800;margin-top:4px}
+#battery{position:absolute;right:25px;top:24px;width:170px;height:24px;border:2px solid #aebcb3;padding:3px;transform:skew(-7deg);background:#1119}#battery i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#46b9c6,#9ce5d5);box-shadow:0 0 14px #58d5d4}
+#prompt{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);padding:10px 16px;border:1px solid #fff5;background:#101313cc;border-radius:3px;font-size:13px;opacity:0;transition:.15s}#prompt.show{opacity:1}
+#crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-3px;border:1px solid #fff9;border-radius:50%}
+#cover{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#1d2725bb,#050707 75%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");display:flex;align-items:center;justify-content:center;text-align:center;z-index:5;transition:opacity .8s}#cover.hide{opacity:0;pointer-events:none}.brand{border-top:1px solid #c9d6cd55;border-bottom:1px solid #c9d6cd55;padding:25px 40px}.brand h1{font-size:clamp(38px,7vw,82px);line-height:.82;margin:0;letter-spacing:-4px}.brand h1 em{display:block;font-style:normal;color:#d84b50;font-size:.5em;letter-spacing:10px;margin-top:14px}.brand p{color:#99aaa1;margin:18px 0 28px}.brand button{pointer-events:auto;border:1px solid #d7e2dc;background:#dfe9e4;color:#17201c;font-weight:900;letter-spacing:2px;padding:15px 28px;cursor:pointer}
+#joystick{display:none;position:fixed;left:24px;bottom:30px;width:120px;height:120px;border:1px solid #fff5;border-radius:50%;background:#0b0f0d55;z-index:4}#stick{position:absolute;width:52px;height:52px;left:34px;top:34px;border-radius:50%;background:#dfe9e4aa;border:2px solid #fff7}#interact{display:none;position:fixed;right:26px;bottom:48px;width:82px;height:82px;border-radius:50%;border:1px solid #fff8;background:#d84b50bb;color:white;font-size:14px;font-weight:900;z-index:4}
+@media(pointer:coarse){#joystick,#interact{display:block}.brand{margin:20px}#objective{top:50px;max-width:75vw}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><div id="title"><b>Toy</b> Factory // ZERO</div><div id="objective">OBJETIF ACTUEL<span id="obj">Retrouver l'interrupteur</span></div><div id="battery"><i id="batteryFill"></i></div><div id="crosshair"></div><div id="prompt">[ E ] INTERAGIR</div></div>
+<div id="cover"><div class="brand"><h1>SECTOR <em>ZERO</em></h1><p>Une nuit oubliée dans une usine de jouets</p><button id="start">ENTRER</button></div></div>
+<div id="joystick"><div id="stick"></div></div><button id="interact">UTILISER</button>
+<script src="game.js"></script>
+</body></html>
